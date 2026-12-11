@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curling 3D — projet Info3B</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="webgl"></div>
+    
+    <div id="info-panel">
+        <h3>Informations</h3>
+        <div id="team-info">Équipe actuelle: Rouge</div>
+        <div id="launches-info">Lancers restants: 10</div>
+        <div id="winner-display"></div>
+    </div>
+    
+    <div id="score-container">
+        <h3>Tableau des scores</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Lancer</th>
+                    <th>Score</th>
+                    <th>Équipe</th>
+                </tr>
+            </thead>
+            <tbody id="score-body"></tbody>
+        </table>
+    </div>
+
+    <!-- bibliothèques : three.js (r95), contrôles orbitaux, dat.GUI -->
+    <script src="libs/three.js"></script>
+    <script src="libs/OrbitControls.js"></script>
+    <script src="libs/dat.gui.js"></script>
+
+    <!-- Scripts du projet -->
+    <script src="js/variables.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/piste.js"></script>
+    <script src="js/maison.js"></script>
+    <script src="js/pierre.js"></script>
+    <script src="js/balai.js"></script>
+    <script src="js/trajectoire.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/score.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/gui.js"></script>
+    <script src="js/init.js"></script>
+</body>
+</html>
