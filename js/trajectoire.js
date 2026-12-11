@@ -84,8 +84,9 @@ function creerTrajNonRectiligne() {
     let p0 = new THREE.Vector3(0, 0.11, 20);
     let p7 = new THREE.Vector3(0, 0.11, -22);
     
-    let p1 = new THREE.Vector3(3, 0.11, 15);
-    let p4 = new THREE.Vector3(3, 0.11, -5);
+    // points de contrôle par défaut à l'intérieur de la piste (demi-largeur 2,8) : avec x = 3 la pierre sortait
+    let p1 = new THREE.Vector3(1.5, 0.11, 15);
+    let p4 = new THREE.Vector3(1.5, 0.11, -5);
     
     let p2 = new THREE.Vector3(
         (p1.x + p4.x) / 2,
@@ -117,10 +118,10 @@ function creerTrajNonRectiligne() {
     courbeCourante.add(courbe2);
     courbeCourante.add(courbe3);
     
-    PconrolTab = [p1, p4, p7];
+    PcontrolTab = [p1, p4, p7];
     
     if (PcontrolMeshTab.length === 0) {
-        GuiPointsDeControls(PconrolTab);
+        GuiPointsDeControls(PcontrolTab);
     } else {
         PcontrolMeshTab[0].position.copy(p1);
         PcontrolMeshTab[1].position.copy(p4);
@@ -171,7 +172,7 @@ function GuiPointsDeControls(points) {
 
     const pointFolder1 = gui.addFolder('Point 0');
     PcontrolGUIs.push(pointFolder1);
-    pointFolder1.add(mesh1.position, 'x', -6, 6, 0.1).name('X').onChange(() => updateTrajectoryFromControlPoints());
+    pointFolder1.add(mesh1.position, 'x', -2.5, 2.5, 0.1).name('X').onChange(() => updateTrajectoryFromControlPoints());
     pointFolder1.add(mesh1.position, 'z', 0, 20, 0.1).name('Z').onChange(() => updateTrajectoryFromControlPoints());
     pointFolder1.open();
 
@@ -185,7 +186,7 @@ function GuiPointsDeControls(points) {
 
     const pointFolder2 = gui.addFolder('Point 1');
     PcontrolGUIs.push(pointFolder2);
-    pointFolder2.add(mesh2.position, 'x', -6, 6, 0.1).name('X').onChange(() => updateTrajectoryFromControlPoints());
+    pointFolder2.add(mesh2.position, 'x', -2.5, 2.5, 0.1).name('X').onChange(() => updateTrajectoryFromControlPoints());
     pointFolder2.add(mesh2.position, 'z', -20, 0, 0.1).name('Z').onChange(() => updateTrajectoryFromControlPoints());
     pointFolder2.open();
 
@@ -199,7 +200,7 @@ function GuiPointsDeControls(points) {
 
     const pointFolder3 = gui.addFolder('Point 2 (Arrivée)');
     PcontrolGUIs.push(pointFolder3);
-    pointFolder3.add(mesh3.position, 'x', -6, 6, 0.1).name('X').onChange(() => updateTrajectoryFromControlPoints());
+    pointFolder3.add(mesh3.position, 'x', -2.5, 2.5, 0.1).name('X').onChange(() => updateTrajectoryFromControlPoints());
     pointFolder3.add(mesh3.position, 'z', -25, -10, 0.1).name('Z').onChange(() => updateTrajectoryFromControlPoints());
     pointFolder3.open();
 }

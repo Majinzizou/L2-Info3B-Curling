@@ -15,7 +15,7 @@ sur **« Lancer la pierre »**. La caméra suit alors la pierre, et deux balais 
 
 | Type de trajectoire | Réglages |
 | --- | --- |
-| **Rectiligne** (`straight`) | distance (10 à 45) et angle (−45° à 45°) ; une sphère orange montre le point d'arrivée |
+| **Rectiligne** (`straight`) | distance (10 à 45) et angle (−4° à 4°, au-delà la pierre sort de la piste) ; une sphère orange montre le point d'arrivée |
 | **Courbe** (`curved`) | trois points de contrôle déplaçables (X, Z), affichés en vert, et le point d'arrivée en orange |
 
 <p align="center">
@@ -24,9 +24,10 @@ sur **« Lancer la pierre »**. La caméra suit alors la pierre, et deux balais 
 
 - **Collisions** : une pierre qui en touche une autre la pousse (rebond amorti sur plusieurs images) ;
   une pierre qui sort de la piste est retirée du jeu.
-- **Score** : après chaque lancer, on regarde les pierres dans la maison (rayon 1,83). L'équipe
-  qui a la pierre la plus proche du centre marque 1 point par pierre plus proche que la meilleure
-  pierre adverse. Le tableau garde l'historique des lancers et indique l'équipe en tête.
+- **Score** : on regarde les pierres dans la maison (rayon 1,83). L'équipe qui a la pierre la
+  plus proche du centre marque 1 point par pierre plus proche que la meilleure pierre adverse.
+  Le score est recalculé après chaque lancer à partir de la position des pierres ; le tableau
+  garde l'historique et le résultat de la mène s'affiche après le 10e lancer.
 - **Caméra** : trois points de vue prédéfinis (piste, maison, lancer) ; à la souris,
   on tourne autour de la scène, on zoome et on se déplace (OrbitControls).
 

@@ -20,8 +20,13 @@ function calcul_score() {
         }
     }
     
+    // Le score est celui de la position actuelle de la mène (il n'est pas cumulé lancer après lancer :
+    // sinon une même pierre restée dans la maison rapportait des points à chaque lancer)
     if (redScores.length === 0 && blueScores.length === 0) {
+        totalScoreRed = 0;
+        totalScoreBlue = 0;
         updateScoreDisplay(lancerCpt, 0, 'aucune');
+        updateWinnerDisplay();
         return;
     }
     
@@ -38,7 +43,8 @@ function calcul_score() {
                 score++;
             }
         }
-        totalScoreRed += score;
+        totalScoreRed = score;
+        totalScoreBlue = 0;
     } else {
         scoringTeam = 'blue';
         for (let i = 0; i < blueScores.length; i++) {
@@ -46,7 +52,8 @@ function calcul_score() {
                 score++;
             }
         }
-        totalScoreBlue += score;
+        totalScoreBlue = score;
+        totalScoreRed = 0;
     }
     
     updateScoreDisplay(lancerCpt, score, scoringTeam);

@@ -54,7 +54,8 @@ function creerGUI() {
         .name('Distance')
         .onChange(() => updateTrajRectiFromParams());
     
-    pArriveeDossier.add(menuGUI.trajectoireParams, 'angle', -45, 45, 1)
+    // au-delà de ±4° la pierre sort de la piste avant d'arriver à la maison
+    pArriveeDossier.add(menuGUI.trajectoireParams, 'angle', -4, 4, 0.1)
         .name('Angle (degrés)')
         .onChange(() => updateTrajRectiFromParams());
     
