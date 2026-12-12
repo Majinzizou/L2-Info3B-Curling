@@ -3,6 +3,8 @@
 Projet d'**Info3B** (Licence 2 Informatique, Université de Bourgogne, 2025-2026), réalisé en
 binôme : une **mène de curling** (5 lancers par équipe) en WebGL avec [three.js](https://threejs.org/) (r95).
 
+**[▶ Jouer dans le navigateur](https://majinzizou.github.io/L2-Info3B-Curling/)** (rien à installer)
+
 <p align="center">
   <img src="docs/captures/maison.jpg" width="820" alt="La maison avec des pierres rouges et bleues, et le tableau des scores">
 </p>
@@ -47,7 +49,8 @@ sur **« Lancer la pierre »**. La caméra suit alors la pierre, et deux balais 
 
 ## Lancer le projet
 
-Il n'y a rien à installer : il suffit de servir le dossier en local.
+Le plus simple est la [version en ligne](https://majinzizou.github.io/L2-Info3B-Curling/).
+En local, il n'y a rien à installer : il suffit de servir le dossier.
 
 ```bash
 python3 -m http.server 8000
@@ -61,7 +64,7 @@ index.html        page du jeu (panneaux d'informations et de scores)
 css/style.css     mise en forme des panneaux
 js/               code du jeu, un fichier par élément
 libs/             three.js r95, OrbitControls, dat.GUI
-docs/Sujet.pdf    sujet du projet
+docs/captures/    captures d'écran
 ```
 
 | Fichier | Rôle |
